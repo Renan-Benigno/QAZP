@@ -1,0 +1,37 @@
+meta {
+  name: Create User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/User
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id": "4136cd0b-d90b-4af7-b485-5d1ded8db252",
+    "name": "Name Test",
+    "password": "1234",
+    "userName": "Username Test",
+    "role": 0,
+    "createdDate": "2025-11-21T11:53:40.6823106",
+    "userStatus": 0,
+    "isDeleted": false
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.name: eq "Name Test"
+  res.body.password: eq "1234"
+  res.body.userName: eq "Username Test"
+  res.body.role: eq 0
+  res.body.userStatus: eq 0
+  res.body.isDeleted: isBoolean
+  res.body.isDeleted: eq false
+  ~res.body.id: 
+  ~res.body.createdDate: 
+}

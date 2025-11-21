@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\JoaoCentrone\\Desktop\\Cypress-project\\ZventsApi\\ZventsApi.csproj": {}
+    "C:\\Users\\RenanBenigno\\Desktop\\projects\\QAZP\\ZventsApi\\ZventsApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\JoaoCentrone\\Desktop\\Cypress-project\\ZventsApi\\ZventsApi.csproj": {
+    "C:\\Users\\RenanBenigno\\Desktop\\projects\\QAZP\\ZventsApi\\ZventsApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\JoaoCentrone\\Desktop\\Cypress-project\\ZventsApi\\ZventsApi.csproj",
+        "projectUniqueName": "C:\\Users\\RenanBenigno\\Desktop\\projects\\QAZP\\ZventsApi\\ZventsApi.csproj",
         "projectName": "ZventsApi",
-        "projectPath": "C:\\Users\\JoaoCentrone\\Desktop\\Cypress-project\\ZventsApi\\ZventsApi.csproj",
-        "packagesPath": "C:\\Users\\JoaoCentrone\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\JoaoCentrone\\Desktop\\Cypress-project\\ZventsApi\\obj\\",
+        "projectPath": "C:\\Users\\RenanBenigno\\Desktop\\projects\\QAZP\\ZventsApi\\ZventsApi.csproj",
+        "packagesPath": "C:\\Users\\RenanBenigno\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\RenanBenigno\\Desktop\\projects\\QAZP\\ZventsApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\JoaoCentrone\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\RenanBenigno\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,13 +32,26 @@
           "warnAsError": [
             "NU1605"
           ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
         }
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
             "Microsoft.AspNetCore.Cors": {
+              "target": "Package",
+              "version": "[2.2.0, )"
+            },
+            "Microsoft.AspNetCore.Identity": {
               "target": "Package",
               "version": "[2.2.0, )"
             },
@@ -58,6 +71,10 @@
               "target": "Package",
               "version": "[8.0.3, )"
             },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[8.1.2, )"
+            },
             "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
               "target": "Package",
               "version": "[8.0.2, )"
@@ -69,6 +86,10 @@
             "System.Data.SQLite": {
               "target": "Package",
               "version": "[1.0.118, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.1.2, )"
             }
           },
           "imports": [
@@ -90,7 +111,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.107/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
