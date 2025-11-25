@@ -1,0 +1,16 @@
+meta {
+  name: Deletes user
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/User/{{userId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 204
+  res.body: isEmpty
+}

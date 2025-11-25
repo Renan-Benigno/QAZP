@@ -1,0 +1,16 @@
+meta {
+  name: Gets user by ID
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/User/id/{{userId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body: isJson
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Gets only one user
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/User
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 1
+}
+
+tests {
+  test("Response time is less than 200ms", function () {
+    expect(res.responseTime).to.be.below(200);
+  });
+}

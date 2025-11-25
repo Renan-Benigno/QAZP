@@ -1,0 +1,16 @@
+meta {
+  name: Gets only one user again
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/User
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 1
+}

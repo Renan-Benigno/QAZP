@@ -1,7 +1,7 @@
 meta {
-  name: Create User
+  name: Creates User
   type: http
-  seq: 3
+  seq: 2
 }
 
 post {
@@ -12,12 +12,12 @@ post {
 
 body:json {
   {
-    "id": "4136cd0b-d90b-4af7-b485-5d1ded8db252",
+    "id": "{{userId}}",
     "name": "Name Test",
     "password": "1234",
     "userName": "Username Test",
     "role": 0,
-    "createdDate": "2025-11-21T11:53:40.6823106",
+    "createdDate": "{{currentTimeStamp}}",
     "userStatus": 0,
     "isDeleted": false
   }
@@ -34,4 +34,13 @@ assert {
   res.body.isDeleted: eq false
   ~res.body.id: 
   ~res.body.createdDate: 
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid');
+  const newId = uuidv4();
+  bru.setEnvVar("userId", newId);
+    
+  const currentTimeStamp = new Date().toISOString();
+  bru.setEnvVar("currentTimeStamp", currentTimeStamp);
 }
