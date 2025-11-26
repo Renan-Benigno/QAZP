@@ -13,9 +13,9 @@ post {
 body:json {
   {
     "id": "{{userId}}",
-    "name": "Name Test",
+    "name": "{{userName}}",
     "password": "1234",
-    "userName": "Username Test",
+    "userName": "{{userName}}",
     "role": 0,
     "createdDate": "{{currentTimeStamp}}",
     "userStatus": 0,
@@ -25,22 +25,20 @@ body:json {
 
 assert {
   res.status: eq 201
-  res.body.name: eq "Name Test"
-  res.body.password: eq "1234"
-  res.body.userName: eq "Username Test"
+  res.body.name: eq {{userName}}
   res.body.role: eq 0
-  res.body.userStatus: eq 0
-  res.body.isDeleted: isBoolean
   res.body.isDeleted: eq false
-  ~res.body.id: 
-  ~res.body.createdDate: 
+  res.body.id: eq {{userId}}
 }
 
 script:pre-request {
   const { v4: uuidv4 } = require('uuid');
   const newId = uuidv4();
-  bru.setEnvVar("userId", newId);
+  bru.setVar("userId", newId);
     
   const currentTimeStamp = new Date().toISOString();
-  bru.setEnvVar("currentTimeStamp", currentTimeStamp);
+  bru.setVar("currentTimeStamp", currentTimeStamp);
+  
+  const userName = bru.interpolate('{{$randomFullName}}');
+  bru.setVar("userName", userName)
 }

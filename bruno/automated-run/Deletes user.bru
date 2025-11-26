@@ -14,3 +14,7 @@ assert {
   res.status: eq 204
   res.body: isEmpty
 }
+
+script:post-response {
+  console.log("User ", bru.getVar('userName'), " deleted. Their ID was: ", bru.getVar('userId'));
+}

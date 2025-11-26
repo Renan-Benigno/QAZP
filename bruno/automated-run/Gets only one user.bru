@@ -13,6 +13,8 @@ get {
 assert {
   res.status: eq 200
   res.body.length: eq 1
+  res.body[0].name: eq Administrador
+  res.body[0].id: eq 7f08164f-9581-4c42-a5f4-b350788832dc
 }
 
 tests {
