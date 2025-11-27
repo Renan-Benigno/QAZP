@@ -1,0 +1,18 @@
+meta {
+  name: Gets only one user again
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/User
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 1
+  res.body[0].id: eq 347f4b06-c065-4e61-8054-d4d509b4a30c
+  res.body[0].name: eq Administrador
+}
